@@ -1,12 +1,14 @@
 import KeyboardViewport from "@/V1.1/components/KeyboardViewport";
-import { V11Toaster } from "@/V1.1/components/Notifications";
+
 import "@/styles/globals.css";
 import { Toaster } from "react-hot-toast";
-import Layout from "@/components/Layout";
+
 import { useRouter } from "next/router";
 import "@/styles/app-fonts.css";
 import dynamic from "next/dynamic";
 
+const Layout = dynamic(() => import("@/components/Layout"));
+const V11Toaster = dynamic(() => import("@/V1.1/components/Notifications").then(m=>m.V11Toaster), {ssr:false});
 const SmartAssistant = dynamic(
   () => import("@/components/SmartAssistant/SmartAssistant"),
   {
@@ -60,9 +62,11 @@ export default function App({ Component, pageProps }) {
   const isV2DashboardRoute = router.pathname.startsWith("/v2.1");
 
   // The public referral signup URL uses the same standalone shell as V1.1.
+  if (isRedirectPage) return <main className={plusJakarta.className}><Component {...pageProps}/></main>;
+  const publicV11 = /^\/v1-1\/(?:p|s|store-receipt)\//.test(router.pathname);
   if (router.pathname === "/register" || router.pathname === "/v1-1" || router.pathname.startsWith("/v1-1/")) {
     return <main className={plusJakarta.className} style={{ minHeight: "100dvh", background: "#fff" }}>
-      <KeyboardViewport /><Component {...pageProps} />{!isCustomDomain&&<SmartAssistant hideLauncher />}<V11Toaster />
+      <KeyboardViewport /><Component {...pageProps} />{!isCustomDomain&&!publicV11&&<SmartAssistant hideLauncher />}<V11Toaster />
     </main>;
   }
 

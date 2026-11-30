@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),swc=require('next/dist/build/swc'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const cache=new Map();
+function load(file){if(cache.has(file))return cache.get(file).exports;const module={exports:{}};cache.set(file,module);const code=swc.transformSync(fs.readFileSync(file,'utf8'),{filename:file,jsc:{parser:{syntax:'ecmascript',jsx:true},transform:{react:{runtime:'automatic'}},target:'es2020'},module:{type:'commonjs'}}).code;vm.runInNewContext(code,{module,exports:module.exports,URL,console,require(id){if(id.endsWith('.css'))return {__esModule:true,default:new Proxy({},{get:(_,key)=>String(key)})};if(id.startsWith('.')){const p=path.resolve(path.dirname(file),id);return load([p,p+'.js',p+'.jsx'].find(fs.existsSync));}return require(id);}});return module.exports;}
+(async()=>{await swc.loadBindings();const Experience=load(root+'/V1.1/components/RedirectExperience.jsx').default;const {LoadingState}=load(root+'/V1.1/components/PublicRedirectState.jsx');const {redirectDesigns,destinationLabels}=load(root+'/V1.1/config/redirectDesigns.js');const designs={};
+const render=(platform,designId)=>renderToStaticMarkup(React.createElement(Experience,{data:{platform,title:'Your destination',fallback:'https://destination.example',deepLink:'https://app.example',template:{designId}}}));
+for(const d of redirectDesigns)designs[d._id]=render(d.platform,d._id);for(const p of Object.keys(destinationLabels))designs['default:'+p]=render(p);
+designs.limit=renderToStaticMarkup(React.createElement(load(root+'/V1.1/components/RedirectLimit.jsx').default,{linkId:'placeholder'}));
+const helpers=['redirectDestination','redirectFrame','redirectPixel'].map(n=>fs.readFileSync(root+'/V1.1/lib/'+n+'.js','utf8').replace(/export /g,'')).join('\n');
+const runtime='(()=>{const designs='+JSON.stringify(designs)+';\n'+helpers+'\n'+fs.readFileSync(root+'/scripts/public-redirect-client.js','utf8')+'\n})();';
+const compressed=swc.transformSync(runtime,{jsc:{target:'es2020',minify:{compress:true,mangle:true}},minify:true}).code;
+const hash=crypto.createHash('sha256').update(compressed).digest('hex').slice(0,16),name='redirect-'+hash+'.js';fs.mkdirSync(root+'/public/public-runtime',{recursive:true});fs.writeFileSync(root+'/public/public-runtime/'+name,compressed);
+const css=['PublicRedirectState','RedirectExperience','RedirectLimit'].map(n=>fs.readFileSync(root+'/V1.1/components/'+n+'.module.css','utf8')).join('\n');
+fs.writeFileSync(root+'/V1.1/lib/publicRedirect.generated.json',JSON.stringify({script:'/public-runtime/'+name,css,loading:renderToStaticMarkup(React.createElement(LoadingState,{label:'Opening destination'}))}));console.log('Standalone redirect:',name,Buffer.byteLength(compressed),'bytes');})().catch(e=>{console.error(e);process.exit(1)});

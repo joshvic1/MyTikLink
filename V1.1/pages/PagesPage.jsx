@@ -278,7 +278,7 @@ export function PagesPage({ onCreate, onLeads }) {
           >
             <img
               className={styles.loadingBrand}
-              src="/images/mytiklink-mark-black.png"
+              src="/images/optimized/mark-black-v1.webp"
               alt=""
               width="64"
               height="64"

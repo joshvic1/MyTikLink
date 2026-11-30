@@ -1,7 +1,8 @@
 import {storefrontUrl} from '../domains/publicUrls.mjs';
 import PublicTracking from "../tracking/PublicTracking";
 import {announceTracking} from "../tracking/browser";
-import CustomerDrawer from "./CustomerDrawer";
+import dynamic from "next/dynamic";
+const CustomerDrawer=dynamic(()=>import("./CustomerDrawer"),{ssr:false});
 import {productHref} from "./StoreTheme";
 import {useEffect,useRef,useState} from 'react';
 import {useRouter} from 'next/router';
@@ -13,7 +14,10 @@ import {DisplayCurrencyProvider,CurrencyConfiguration} from "./DisplayCurrency";
 import {CartProvider,useCart} from '@/components/store/context/CartContext';
 
 import StoreRenderer,{usesAtelierLayout} from './StoreRenderer';
-import {ProductDetails,QuickProductDialog,CommerceCheckout,ReviewForm} from './CommercePublic';
+const ProductDetails=dynamic(()=>import('./CommercePublic').then(m=>m.ProductDetails));
+const QuickProductDialog=dynamic(()=>import('./CommercePublic').then(m=>m.QuickProductDialog),{ssr:false});
+const CommerceCheckout=dynamic(()=>import('./CommercePublic').then(m=>m.CommerceCheckout),{ssr:false});
+const ReviewForm=dynamic(()=>import('./CommercePublic').then(m=>m.ReviewForm),{ssr:false});
 import css from './CommercePublic.module.css';
 const endpoint=slug=>`/v1-1/store-studio/commerce/public/${encodeURIComponent(slug)}`;
 export default function PublicStore({slug,...initial}){return <CartProvider><DisplayCurrencyProvider slug={slug} checkout={initial.initialData?.config?.checkout}><StorePage key={`${slug}:${initial.initialProduct?._id||initial.categorySlug||(initial.categoriesPage?"categories":initial.shopPage?"shop":"home")}`} slug={slug} {...initial}/></DisplayCurrencyProvider></CartProvider>;}

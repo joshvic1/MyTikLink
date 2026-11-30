@@ -327,7 +327,7 @@ export function Shell({ user, onLogout, children, onCreate, onAddProduct, hasSto
           />
           <img
             className={styles.sidebarMark}
-            src="/images/mytiklink-mark-black.png"
+            src="/images/optimized/mark-black-v1.webp"
             width="34"
             height="34"
             alt=""
@@ -387,7 +387,7 @@ export function Shell({ user, onLogout, children, onCreate, onAddProduct, hasSto
               aria-label="MyTikLink home"
             >
               <img
-                src="/images/mytiklink-mark-black.png"
+                src="/images/optimized/mark-black-v1.webp"
                 alt=""
                 width="40"
                 height="40"

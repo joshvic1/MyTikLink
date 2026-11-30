@@ -1,7 +1,8 @@
 "use client";
 import {useEffect,useState} from 'react';
 import TykAvatar from '../MyTikLinkAI/TykAvatar';
-import AIChat from '../MyTikLinkAI/AIChat';
+import dynamic from 'next/dynamic';
+const AIChat=dynamic(()=>import('../MyTikLinkAI/AIChat'),{ssr:false});
 import {subscribeAssistant,requestAssistant} from '../../support/assistantBridge';
 import styles from './SmartAssistant.module.css';
 export default function SmartAssistant({hideLauncher=false}){

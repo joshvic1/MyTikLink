@@ -1,0 +1,3 @@
+import s from './PublicRedirectState.module.css';
+export function LoadingState({label="Opening destination"}){return <div className={s.loadingState} role="status" aria-busy="true" aria-label={label}><div className={s.loadingScene} aria-hidden="true"><span className={s.loadingBrandFrame}><img className={s.loadingBrand} src="/images/optimized/mark-black-v1.webp" alt="" width="56" height="56"/></span></div><span className={s.loadingProgress}><span className={s.loadingProgressFill}/></span><span className={s.loadingLabel}>{label}</span></div>}
+export function ErrorState({title,message,onRetry}){return <main className={s.error} role="alert"><h2>{title}</h2><p>{message}</p><button onClick={onRetry}>Try again</button></main>}

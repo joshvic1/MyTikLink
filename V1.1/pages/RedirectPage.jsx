@@ -6,8 +6,8 @@ import { apiRequest } from '../lib/api';
 import { normalizeDestination } from '../lib/redirectDestination';
 import { loadTikTokPixel } from '../lib/redirectPixel';
 import { redirectFrame, visitIdentity } from '../lib/redirectFrame';
-import { Button, LoadingState, ErrorState } from '../components/UI';
-import styles from '../styles/v11.module.css';
+import {LoadingState,ErrorState} from '../components/PublicRedirectState';
+
 export default function RedirectPage({linkId}) {
  const [state,setState]=useState({loading:true,data:null,error:''}),[retry,setRetry]=useState(0);
  const timer=useRef(null),tracked=useRef(false),opened=useRef(false),left=useRef(false);
@@ -36,7 +36,7 @@ export default function RedirectPage({linkId}) {
  },[linkId,retry,open]);
  if(state.loading)return <LoadingState label="Opening destination"/>;
  if(state.code==='LINK_LIMIT_REACHED')return <RedirectLimit linkId={linkId}/>;
- if(state.error)return <main className={styles.redirectVisitor}><ErrorState title="Could not open this link" message={state.error} onRetry={()=>setRetry(n=>n+1)}/></main>;
+ if(state.error)return <ErrorState title="Could not open this link" message={state.error} onRetry={()=>setRetry(n=>n+1)}/>;
  const data=state.data,hasApp=data.deepLink!==data.fallback||!/^https?:/i.test(data.deepLink),srcDoc=redirectFrame(data);
  return <><Head><title>{data.title||'Redirect Link'}</title><meta name="robots" content="noindex,nofollow"/></Head><RedirectExperience data={data} legacyFrame={srcDoc} onOpen={()=>open(data)} onBrowser={()=>open(data,true)}/></>;
 }

@@ -1,3 +1,4 @@
+import {cachePublicResponse} from './publicCache.mjs';
 import {domainOrigin} from '../domains/publicUrls.mjs';
 import {resolveStorefront} from './storefrontRouting.mjs';
 export async function loadPublicLandingPage(context,versioned=false){
@@ -9,6 +10,7 @@ export async function loadPublicLandingPage(context,versioned=false){
  if(response.status===404)return {notFound:true};
  if(!response.ok)throw Error('Page unavailable');
  const origin=domainOrigin(context.req?.headers?.['x-domain-host']),path=context.req?.headers?.['x-domain-path'];
+ cachePublicResponse(context,30);
  return {props:{slug:context.params.slug,initialPage:data,initialInactive:null,domainCanonical:origin&&typeof path==='string'&&path.startsWith('/')?origin+path:null}};
  }catch{context.res.statusCode=503;return {props:{slug:context.params.slug,initialPage:null,initialInactive:null,initialError:true}};}
 }

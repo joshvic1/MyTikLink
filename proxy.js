@@ -5,7 +5,7 @@ export async function proxy(req){
  if(platform.has(host)||host.endsWith('.vercel.app')){const headers=new Headers(req.headers);headers.delete('x-domain-host');headers.delete('x-domain-path');return NextResponse.next({request:{headers}});}
  if(process.env.CUSTOM_DOMAINS_ROUTING_ENABLED!=='true')return NextResponse.next();
  const path=req.nextUrl.pathname;
- if(path.startsWith('/_next/static/')||path.startsWith('/_next/image')||/^\/(?:images|fonts|category-covers)\//.test(path)||path==='/favicon.ico')return NextResponse.next();
+ if(path.startsWith('/public-runtime/')||path.startsWith('/_next/static/')||path.startsWith('/_next/image')||/^\/(?:images|fonts|category-covers)\//.test(path)||['/favicon.ico','/favicon-v11.png','/apple-touch-icon.png'].includes(path))return NextResponse.next();
  const unavailable=()=>new NextResponse('This website is temporarily unavailable.',{status:503,headers:{'Cache-Control':'private, no-store','Content-Type':'text/plain'}});
  if(!process.env.DOMAIN_ROUTING_SECRET||!process.env.DOMAIN_ROUTING_API_URL)return unavailable();
  try{
@@ -17,9 +17,9 @@ export async function proxy(req){
   if(Array.isArray(result.sitemap)){const escape=value=>String(value).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));return new NextResponse('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+result.sitemap.map(url=>'<url><loc>'+escape(url)+'</loc></url>').join('')+'</urlset>',{status:200,headers:{'Cache-Control':'private, no-store','Content-Type':'application/xml; charset=utf-8'}});}
   const target=req.nextUrl.clone();
   if(result.placeholder){target.pathname='/_sites/status';target.search='';target.searchParams.set('kind',result.placeholder);target.searchParams.set('domain',host);}
-  else{if(!/^\/(?:p|r|s|v1-1\/s)\//.test(result.destination||''))return unavailable();target.pathname=result.destination;}
+  else{if(!/^\/(?:p|r|s|v1-1\/s)\//.test(result.destination||''))return unavailable();target.pathname=result.destination;if(result.destination.startsWith('/r/')){target.pathname='/api/public-redirect';target.searchParams.set('linkId',decodeURIComponent(result.destination.slice(3)));}}
   const headers=new Headers(req.headers);headers.delete('x-domain-host');headers.set('x-domain-host',host);headers.set('x-domain-path',path);
-  const response=NextResponse.rewrite(target,{request:{headers}});response.headers.set('Cache-Control','private, no-store');return response;
+  const response=NextResponse.rewrite(target,{request:{headers}});if(result.placeholder)response.headers.set('Cache-Control','private, no-store');return response;
  }catch{return unavailable();}
 }
 export const config={matcher:['/((?!_next/static|_next/image|favicon.ico).*)']};

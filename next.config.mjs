@@ -11,13 +11,20 @@ const nextConfig = {
   },
   async rewrites() {
     return {beforeFiles: [
+      {source:"/r/:linkId",destination:"/api/public-redirect?linkId=:linkId"},
       {source:'/s/:slug/categories/:category*',destination:'/v1-1/s/:slug/categories/:category*'},
       {source:'/s/:slug/shop',destination:'/v1-1/s/:slug/shop'},
       {source:'/s/:slug/products/:product',destination:'/v1-1/s/:slug/products/:product'},
     ]};
   },
   async headers() {
-    return [{ source: "/category-covers/:category/:revision/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+    return [
+      {source:"/public-runtime/:file",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
+      {source:"/fonts/app/:file",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
+      {source:"/images/optimized/:file",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
+      {source:"/favicon-v11.png",headers:[{key:"Cache-Control",value:"public, max-age=86400, stale-while-revalidate=604800"}]},
+      {source:"/favicon.ico",headers:[{key:"Cache-Control",value:"public, max-age=86400, stale-while-revalidate=604800"}]},
+      { source: "/category-covers/:category/:revision/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
   },
 };
 

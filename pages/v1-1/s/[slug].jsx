@@ -1,3 +1,4 @@
+import {cachePublicResponse} from "../../../V1.1/lib/publicCache.mjs";
 import Head from "next/head";
 import PublicStore from "../../../V1.1/store/PublicStore";
 export default function Storefront({
@@ -73,10 +74,7 @@ export async function getServerSideProps({ params, query, res, req, productPage=
         : Promise.resolve(null),
     ]);
     if(categoryPage&&!data.store.productCategories.some(c=>c.visible&&c.slug===query.category))return {notFound:true};
-    res.setHeader(
-      "Cache-Control",
-      req?.headers?.["x-domain-host"] ? "private, no-store" : "public, s-maxage=30, stale-while-revalidate=30",
-    );
+    cachePublicResponse({req,query,res},30);
     return {
       props: {
         slug,

@@ -1,6 +1,6 @@
 import {useRouter} from 'next/router';
 import RedirectPage from '../../../V1.1/pages/RedirectPage';
-import {LoadingState} from '../../../V1.1/components/UI';
+import {LoadingState} from '../../../V1.1/components/PublicRedirectState';
 
 // Existing shared /r URLs use the same resolver and designs as V1.1 links.
 export default function PublicRedirect(){
