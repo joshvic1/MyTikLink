@@ -6,6 +6,7 @@ import {groups,entries,href,allowed,descriptions} from './config';
 import {request} from './api';
 import {ErrorBox,Loading} from './Shared';
 import s from './Control.module.css';
+import CallWorkspaceShell from '../shared/CallWorkspaceShell';
 export const AdminContext=createContext(null);
 export const useAdmin=()=>useContext(AdminContext);
 export default function Shell({module='overview',children,legacy=false}){
@@ -18,6 +19,7 @@ export default function Shell({module='overview',children,legacy=false}){
  useEffect(()=>{if(!open)return;const previous=document.activeElement;const focusable=()=>[...navigationRef.current.querySelectorAll('a[href],button,summary')].filter(node=>node.getClientRects().length);focusable()[0]?.focus();const listener=e=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'){const items=focusable(),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}};window.addEventListener('keydown',listener);return()=>{window.removeEventListener('keydown',listener);previous?.focus();};},[open]);
  async function logout(){try{await request('/staff/logout',{method:'POST',body:{}});}catch{}localStorage.removeItem('admin_token');router.replace('/admin/login?next='+encodeURIComponent(router.asPath));}
  const canView=session&&(session.actor.role!=='storefront_calls'||module==='stores')&&allowed(session.actor,legacy?'super':entry[3]);
+ if(session?.actor.role==='storefront_calls')return <AdminContext.Provider value={session}><CallWorkspaceShell user={session.actor} current="stores">{error?<ErrorBox error={error} retry={()=>setReload(n=>n+1)}/>:!canView?<ErrorBox error="Your role does not have access to this section."/>:children}</CallWorkspaceShell></AdminContext.Provider>;
  return <AdminContext.Provider value={session}><div className={s.app}><a className={s.skip} href="#control-main">Skip to content</a>{open&&<button className={s.scrim} onClick={()=>setOpen(false)} aria-label="Close navigation"/>}
  <aside ref={navigationRef} className={`${s.sidebar} ${open?s.sidebarOpen:''}`} role={open?'dialog':undefined} aria-modal={open?true:undefined} aria-label="Administration navigation"><div className={s.brand}><span className={s.brandMark}>m<span>↗</span></span><div>mytiklink<span>CONTROL CENTER</span></div><button className={`${s.iconButton} ${s.mobileOnly}`} onClick={()=>setOpen(false)} aria-label="Close navigation"><X size={18}/></button></div>
  <div className={s.workspace}><ShieldCheck size={18}/><div>Platform administration<small>{session?.actor.superAdmin?'Super Admin':session?.actor.role||'Verifying access'}</small></div></div>
