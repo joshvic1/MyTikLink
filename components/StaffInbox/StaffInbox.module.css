@@ -373,3 +373,33 @@
 .thread .chatComposer.noteComposer textarea{background:transparent;color:#665322}
 .thread .chatComposer.noteComposer textarea::placeholder{color:#857044}
 .thread .noteBubble .messageMeta{color:#857044}
+
+/* Reference-style notifications, scoped to the inbox workspace only. */
+.sectionBody .alertCard{border:0;border-bottom:1px solid #eeeef1;border-radius:14px;margin:0 auto 4px;background:#fff;max-width:980px}
+.sectionBody .alertCard.alertUnread{background:#f0eef8}
+.sectionBody .alertCard .alertRow{display:grid;grid-template-columns:24px minmax(0,1fr);gap:5px 13px;align-content:center;min-height:90px;padding:18px 68px 18px 18px;border:0;border-radius:0}
+.sectionBody .alertRow .alertIcon{grid-column:1;grid-row:1 / 3;width:18px;height:18px;align-self:center;color:#8b90a0;background:none;padding:0}
+.sectionBody .alertRow>b{grid-column:2;font-size:14px;font-weight:650;color:#394252;line-height:1.4}
+.sectionBody .alertRow>span{grid-column:2;font-size:12px;line-height:1.5;color:#9095a0}
+.sectionBody .alertUnread:after{content:'';position:absolute;right:52px;top:calc(50% - 4px);width:7px;height:7px;border-radius:50%;background:#7650b4;pointer-events:none}
+.sectionBody .markAlertRead{top:calc(50% - 18px);bottom:auto;right:10px;width:36px;height:36px;border:0;background:transparent;color:#88869b}
+/* Private team conversations use warm yellow, distinct from customer chats. */
+.sectionBody>.privateChat{background:#faf9f5}
+.privateHeader{background:#fff;padding:14px 2px;gap:10px;border-bottom:1px solid #eeeade}
+.privateHeader>div{flex:1;min-width:0}.privateHeader strong{display:block;font-size:14px;overflow-wrap:anywhere;color:#4b4b42}
+.privateHeader small{display:flex;align-items:center;gap:5px;color:#9b9b8b}
+.privateAvatar{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:50%;background:#f8eaa8;color:#948036}
+.privateBadge{display:flex;align-items:center;gap:4px;border-radius:20px;padding:5px 8px;background:#fff8db;color:#a08c47;font-size:10px}
+.privateHeader button{padding:8px;border:0;background:#faf7e9;color:#938653;display:grid;place-items:center}
+.sectionBody .privateMessages{background:#faf9f5;padding:16px 2px;gap:4px}
+.privateMessages .privateBubble{border:1px solid #ecebe4;background:#fff;border-radius:19px 19px 19px 4px;color:#58594e;min-width:80px}
+.privateMessages .privateOutgoing{background:#f8e69c;border-color:#f1df95;border-radius:19px 19px 4px 19px}
+.privateBubble p{margin:2px 0 10px;font-size:14px;line-height:1.6}.privateBubble small{color:#a4a28d}.privateBubble>button{color:#aaa58c}
+.privateChat form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;background:#fffefb;border-color:#eee9d8;border-radius:22px}
+.privateChat form textarea{flex:1;min-width:0;width:auto;height:42px;min-height:42px;padding:10px 5px;resize:none;background:transparent;font-size:14px}
+.privateComposerActions{display:contents}.privateAttach{order:-1;background:#f8f3dd;color:#a08c4b;width:38px;height:38px;border-radius:14px}
+.privateComposerActions .iconButton{background:#be962c;color:#fff;width:40px;height:40px;border-radius:14px}
+.privateComposerActions>.primary{background:#be962c;border-color:#be962c;width:40px;height:40px;border-radius:14px}
+.privateComposerActions>.primary:disabled{display:none}.privateChat form:focus-within{border-color:#d9c378;box-shadow:0 0 0 3px #f7f0d8}
+.privateChat form>.voiceRecorder{flex-basis:100%}
+@media(max-width:700px){.sectionBody:has(>.alertCard){padding:8px}.sectionBody .alertCard .alertRow{min-height:88px;padding-left:13px}.privateChat form textarea{font-size:16px}.privateBadge{padding:5px}.privateHeader strong{font-size:13px}}
