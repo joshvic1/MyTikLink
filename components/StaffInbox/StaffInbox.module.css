@@ -403,3 +403,20 @@
 .privateComposerActions>.primary:disabled{display:none}.privateChat form:focus-within{border-color:#d9c378;box-shadow:0 0 0 3px #f7f0d8}
 .privateChat form>.voiceRecorder{flex-basis:100%}
 @media(max-width:700px){.sectionBody:has(>.alertCard){padding:8px}.sectionBody .alertCard .alertRow{min-height:88px;padding-left:13px}.privateChat form textarea{font-size:16px}.privateBadge{padding:5px}.privateHeader strong{font-size:13px}}
+
+/* Notification reference: quiet white rows and an integrated heading. */
+.notificationsSection{background:#fff;border-radius:24px 24px 0 0}
+.notificationsSection .sectionHeader{padding:22px 20px 20px;align-items:center;gap:12px;border-bottom:1px solid #eeedef}
+.notificationHeading{flex:1;min-width:0}.notificationHeading h2{display:flex;align-items:center;gap:13px;font-size:21px;font-weight:650;color:#414748;line-height:1.35}
+.notificationHeading h2 svg{color:#969b99;flex:none}.notificationHeading small{display:block;margin-top:4px;color:#969a99;font-size:13px}
+.notificationsSection .sectionHeader>.markRead{border:0;background:transparent;padding:10px 0;color:#929794;font-size:12px;white-space:nowrap;box-shadow:none}
+.notificationsSection .sectionBody{padding:8px 0;scrollbar-gutter:auto}
+.notificationsSection .sectionBody .alertCard{max-width:none;margin:0 0 8px;border:1px solid #f0efed;border-radius:16px;background:#fff}
+.notificationsSection .sectionBody .alertCard.alertUnread{background:#f8f9fb;border-color:#eeeff1}
+.notificationsSection .sectionBody .alertCard .alertRow{padding:21px 58px 21px 20px;min-height:94px;grid-template-columns:18px minmax(0,1fr);column-gap:15px;row-gap:3px;background:transparent}
+.notificationsSection .alertRow .alertIcon{width:17px;height:17px;color:#959a99}
+.notificationsSection .alertRow>b{font-size:14px;font-weight:600;color:#555c5d}
+.notificationsSection .alertRow>span{font-size:12px;color:#969b9b;line-height:1.5}
+.notificationsSection .sectionBody .alertUnread:after{width:5px;height:5px;right:43px;background:#8d93a4;top:calc(50% - 2px)}
+.notificationsSection .markAlertRead{right:6px;color:#9b9fa4;width:32px;height:36px}
+@media(max-width:700px){.app:has(.notificationsSection) .top{background:#49306f}.notificationsSection.workspaceSection{border-radius:25px 25px 0 0}.notificationsSection .sectionHeader{padding:22px 16px 20px}.notificationHeading h2{font-size:20px;gap:12px}.notificationHeading small{font-size:12px}.notificationsSection .sectionHeader>.markRead{font-size:11px}.notificationsSection .sectionBody{padding:8px 0}.notificationsSection .sectionBody .alertCard .alertRow{min-height:93px;padding-left:18px}.app:has(.notificationsSection) .bottomNav .navActive>span{background:#e5efbb;color:#758643}.app:has(.notificationsSection) .bottomNav .navActive{color:#66734b}}

@@ -1,4 +1,4 @@
-import {MessageCircle,LayoutDashboard,Users,CreditCard,PanelsTopLeft,Link2,Store,Package,ShoppingBag,Contact,Mail,Workflow,Inbox,ShieldCheck,Activity,Layers,Server,FileClock,Image,BarChart3,Settings,BookOpen,Tag} from 'lucide-react';
+import {Wallet,MessageCircle,LayoutDashboard,Users,CreditCard,PanelsTopLeft,Link2,Store,Package,ShoppingBag,Contact,Mail,Workflow,Inbox,ShieldCheck,Activity,Layers,Server,FileClock,Image,BarChart3,Settings,BookOpen,Tag} from 'lucide-react';
 
 export const groups=[
 
@@ -18,7 +18,7 @@ export const groups=[
 
  {name:'Operations',items:[['tracking','Pixels & integrations',Activity,'system.view'],['assets','R2 asset records',Image,'system.view'],['jobs','Background jobs',Workflow,'system.view'],['health','System health',Server,'system.view']]},
 
- {name:'Administration',items:[['staff','Admin staff',Users,'super'],['roles','Roles & permissions',ShieldCheck,'super'],['settings','Platform settings',Settings,'super']]},
+ {name:'Administration',items:[['staff','Admin staff',Users,'super'],['earnings','Staff earnings',Wallet,'super'],['roles','Roles & permissions',ShieldCheck,'super'],['settings','Platform settings',Settings,'super']]},
 
 ];
 
