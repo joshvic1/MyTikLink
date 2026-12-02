@@ -2,3 +2,5 @@
 @media(max-width:900px){.sidebar{transform:translateX(-100%);visibility:hidden;transition:transform .2s ease,visibility .2s;width:260px}.sidebar.open{transform:translateX(0);visibility:visible}.main{margin-left:0}.menu,.close{display:grid;place-items:center;cursor:pointer}.close{margin-left:auto}.header{padding:0 18px;height:66px}.content{padding:25px 18px}.sideNote{padding-top:24px}.header>div{gap:11px}}
 @media(max-width:480px){.breadcrumb{display:none}.content{padding:24px 14px}.header{padding:0 14px}.headerAvatar{width:30px;height:30px}.header strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+@media(max-width:900px){.shell{display:flex;flex-direction:column}.sidebar{display:none;position:static;inset:auto;transform:none;visibility:visible;transition:none;width:100%;height:auto;z-index:auto;order:1;border:0;padding:18px}.sidebar.open{display:flex;position:static;transform:none;width:100%;height:auto}.sidebar.open .sideNote,.sidebar.open .account,.sidebar.open .workspaceTag{display:none}.sidebar.open .navLabel{margin-top:22px}.main{display:contents}.header{order:0}.content{order:2}.menuContentHidden{display:none}}
