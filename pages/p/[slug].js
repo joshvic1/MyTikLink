@@ -5,6 +5,8 @@ import {readLeadReceipt,rememberLeadReceipt,showLeadReceipt} from "../../V1.1/la
 import usePageAnalytics from "@/V1.1/lib/usePageAnalytics";
 import PublicTracking from "../../V1.1/tracking/PublicTracking";
 import {trackingData,announceTracking} from "../../V1.1/tracking/browser";
+import dynamic from "next/dynamic";
+const PublicPageRenewal=dynamic(()=>import("@/V1.1/components/PublicPageRenewal"));
 import InactivePublicPage from "@/V1.1/components/InactivePublicPage";
 // hey
 function loadTikTokPixel(pixelId) {
@@ -410,14 +412,15 @@ function LoadingScreen() {
   );
 }
 
-export default function PublicPage({domainCanonical=null,initialPage=null,initialInactive=null,initialError=false}) {
+export default function PublicPage({slug:providedSlug,domainCanonical=null,initialPage=null,initialInactive=null,initialRenewal=false,initialError=false}) {
   const router = useRouter();
-  const { slug } = router.query;
+  const slug = providedSlug || router.query.slug;
 
   const [page, setPage] = useState(initialPage);
   usePageAnalytics(page,{legacy:true});
   const [inactive,setInactive]=useState(initialInactive);
-  const [loading, setLoading] = useState(!initialPage&&!initialInactive&&!initialError);
+  const [renewal,setRenewal]=useState(initialRenewal);
+  const [loading, setLoading] = useState(!initialPage&&!initialInactive&&!initialRenewal&&!initialError);
   useLeadReceipt(page);
   /* =========================
      FETCH PAGE
@@ -426,7 +429,7 @@ export default function PublicPage({domainCanonical=null,initialPage=null,initia
     if (!slug) return;
 
     const fetchPage = async () => {
-      if(initialInactive||initialError){setLoading(false);return;}
+      if(initialInactive||initialRenewal||initialError){setLoading(false);return;}
       try {
         const res = initialPage&&initialPage.slug===slug?{data:initialPage}:await axios.get(
           `${process.env.NEXT_PUBLIC_API_URL}/pages/public/${slug}`,
@@ -438,7 +441,8 @@ export default function PublicPage({domainCanonical=null,initialPage=null,initia
 
       } catch (err) {
         if(err.response?.data?.code==="PAGE_INACTIVE"){setInactive(err.response.data.pageId);return;}
-        // EXPIRED → REDIRECT
+        if(err.response?.data?.code==="PAGE_SUBSCRIPTION_REQUIRED"){setRenewal(true);return;}
+        // Other access errors retain their existing handling.
         if (err.response?.status === 403) {
           router.replace("/expired");
           return;
@@ -597,6 +601,7 @@ export default function PublicPage({domainCanonical=null,initialPage=null,initia
     };
   }, [page]);
 
+  if(renewal)return <PublicPageRenewal slug={slug}/>;
   if(inactive)return <InactivePublicPage pageId={inactive}/>;
   if (loading) return <div aria-busy="true" aria-label="Loading page" style={{minHeight:"100dvh",background:"white"}}/>;
   if(initialError)return <main style={{padding:40,textAlign:"center"}}><h1>Temporarily unavailable</h1><p>Please refresh to try again.</p></main>;
