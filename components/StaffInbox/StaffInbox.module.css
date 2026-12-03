@@ -462,3 +462,21 @@
 .app .thread .conversationMenu button{padding:8px 9px;min-height:32px;gap:8px;border-radius:7px;background:transparent;font-size:11px;line-height:16px}
 .app .thread .conversationMenu button:hover{background:#f5f3f9}
 .app .thread .conversationMenu button svg{width:15px;height:15px}
+
+/* Extend the inbox header through Safari's top safe area, without covering controls. */
+@media(max-width:700px){
+ :global(html):has(.app),:global(body):has(.app){background:#49306f}
+ .app .workspace{background:#49306f}
+ .app .top{box-sizing:border-box;height:calc(40px + env(safe-area-inset-top,0px));min-height:calc(40px + env(safe-area-inset-top,0px));padding-top:calc(5px + env(safe-area-inset-top,0px));background:#49306f}
+ .app.chatOpen .threadHeader{box-sizing:border-box;height:calc(46px + env(safe-area-inset-top,0px));min-height:calc(46px + env(safe-area-inset-top,0px));padding-top:calc(7px + env(safe-area-inset-top,0px));background:#49306f}
+ .app .contentPanel{top:calc(var(--inbox-viewport-top,0px) + 48px + env(safe-area-inset-top,0px));height:calc(var(--inbox-viewport-height,100dvh) - 103px - env(safe-area-inset-top,0px))}
+}
+
+/* Compact floating control, with a separate unread badge rather than inline text. */
+.thread .jumpLatest{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid #e5ddef;border-radius:50%;background:#fff;color:#684596;box-shadow:0 4px 16px #30204420,0 1px 3px #3020440d;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+.jumpLatest svg{display:block;flex-shrink:0}
+.jumpLatest .jumpCount{position:absolute;top:-6px;right:-5px;display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;padding:0 4px;border:2px solid #fff;border-radius:12px;background:#684596;color:#fff;font-size:10px;font-weight:700;line-height:1}
+.thread .jumpLatest:focus-visible{outline:3px solid #b9a2d7;outline-offset:3px}
+@media(hover:hover){.thread .jumpLatest:hover{background:#f6f1fc;box-shadow:0 6px 20px #3020442b;transform:translateY(-2px)}}
+.thread .jumpLatest:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.thread .jumpLatest{transition:none}.thread .jumpLatest:hover,.thread .jumpLatest:active{transform:none}}
