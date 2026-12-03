@@ -455,3 +455,10 @@
 .app .listHeader .search button{position:absolute;right:-38px;top:0;display:grid;place-items:center;width:34px;height:36px;padding:7px;border:0;background:transparent;color:#939ca6;box-shadow:none;border-radius:8px}
 .app .listHeader .search button svg{width:20px;height:20px;stroke-width:1.5;transform:rotate(90deg)}
 @media(max-width:700px){.app .listHeader .search input{font-size:16px}}
+
+/* Unread counts carry unread state; keep conversation surfaces consistent. */
+.app .row.unreadRow,.app .row.unreadRow:hover:not(:disabled),.app .row.unreadRow.selected{background:#fff!important}
+.app .thread .conversationMenu{width:188px;max-width:calc(100vw - 24px);padding:5px;gap:2px;border-radius:12px;box-shadow:0 8px 24px #202b4920}
+.app .thread .conversationMenu button{padding:8px 9px;min-height:32px;gap:8px;border-radius:7px;background:transparent;font-size:11px;line-height:16px}
+.app .thread .conversationMenu button:hover{background:#f5f3f9}
+.app .thread .conversationMenu button svg{width:15px;height:15px}
