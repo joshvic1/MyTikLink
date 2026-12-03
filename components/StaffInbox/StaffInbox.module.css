@@ -480,3 +480,9 @@
 @media(hover:hover){.thread .jumpLatest:hover{background:#f6f1fc;box-shadow:0 6px 20px #3020442b;transform:translateY(-2px)}}
 .thread .jumpLatest:active{transform:scale(.94)}
 @media(prefers-reduced-motion:reduce){.thread .jumpLatest{transition:none}.thread .jumpLatest:hover,.thread .jumpLatest:active{transform:none}}
+
+/* Sent internal notes use the same right edge as outgoing messages on desktop. */
+@media(min-width:701px){
+ .app .thread .messages .bubble.noteBubble{display:block;float:none;clear:both;box-sizing:border-box;margin-inline-start:auto;margin-inline-end:0;align-self:flex-end;justify-self:end;width:fit-content;max-width:86%;text-align:left}
+ .app .thread .chatComposer .noteToggle{margin-left:auto;flex-shrink:0}
+}

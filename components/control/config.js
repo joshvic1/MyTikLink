@@ -14,11 +14,11 @@ export const groups=[
 
  {name:'Products',items:[['domains','Domains',Link2,'super'],['pages','Landing pages',PanelsTopLeft,'pages.view'],['links','Redirect links',Link2,'links.view'],['stores','Storefronts',Store,'stores.view'],['products','Products',Package,'products.view'],['collections','Collections',Layers,'products.view'],['discounts','Discounts',Tag,'stores.view'],['orders','Orders',ShoppingBag,'orders.view'],['leads','Page leads',Contact,'leads.view'],['store-leads','Store subscribers',Contact,'leads.view'],['templates','Template library',Layers,'templates.view']]},
 
- {name:'Communication',items:[['quick-replies','Quick replies',MessageCircle,'super'],['whatsapp-automations','WhatsApp automations',MessageCircle,'marketing.view'],['campaigns','Email campaigns',Mail,'marketing.view'],['automations','Lifecycle automations',Workflow,'marketing.view'],['enrollments','Journey enrollments',Workflow,'marketing.view'],['deliveries','Email deliveries',Mail,'marketing.view'],['email-templates','Email templates',BookOpen,'marketing.view'],['suppressions','Suppressions',ShieldCheck,'marketing.view'],['preferences','Email preferences',Settings,'marketing.view'],['inbox','MyTikLink Inbox',Inbox,'support.view']]},
+ {name:'Communication',items:[['whatsapp-automations','WhatsApp automations',MessageCircle,'marketing.view'],['campaigns','Email campaigns',Mail,'marketing.view'],['automations','Lifecycle automations',Workflow,'marketing.view'],['enrollments','Journey enrollments',Workflow,'marketing.view'],['deliveries','Email deliveries',Mail,'marketing.view'],['email-templates','Email templates',BookOpen,'marketing.view'],['suppressions','Suppressions',ShieldCheck,'marketing.view'],['preferences','Email preferences',Settings,'marketing.view'],['inbox','MyTikLink Inbox',Inbox,'support.view']]},
 
  {name:'Operations',items:[['tracking','Pixels & integrations',Activity,'system.view'],['assets','R2 asset records',Image,'system.view'],['jobs','Background jobs',Workflow,'system.view'],['health','System health',Server,'system.view']]},
 
- {name:'Administration',items:[['staff','Admin staff',Users,'super'],['earnings','Staff earnings',Wallet,'super'],['roles','Roles & permissions',ShieldCheck,'super'],['settings','Platform settings',Settings,'super']]},
+ {name:'Administration',items:[['quick-replies','Quick replies',MessageCircle,'super'],['staff','Admin staff',Users,'super'],['earnings','Staff earnings',Wallet,'super'],['roles','Roles & permissions',ShieldCheck,'super'],['settings','Platform settings',Settings,'super']]},
 
 ];
 
