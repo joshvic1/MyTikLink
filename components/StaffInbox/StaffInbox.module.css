@@ -433,3 +433,8 @@
 .app .fetchNotice button{flex:none;appearance:none;border:0;border-radius:0;background:none;padding:0;color:#69429b;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
 .app .fetchNotice button:focus-visible{outline:2px solid #7945b4;outline-offset:3px}
 .app .tabs button:not(.newConversation){font-size:13px;line-height:18px;min-height:34px;padding:7px 13px;font-weight:600}
+
+/* Keep the mobile list attached to the navigation header. */
+@media(max-width:700px){.app .workspace{gap:0}}
+.notificationsSection .alertFeedMessage{margin:0;padding:20px;color:#9095a0;font-size:12px;line-height:1.6}
+@media(max-width:700px){.notificationsSection .alertFeedMessage{padding:18px 16px}}
