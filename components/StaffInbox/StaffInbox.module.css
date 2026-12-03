@@ -438,3 +438,20 @@
 @media(max-width:700px){.app .workspace{gap:0}}
 .notificationsSection .alertFeedMessage{margin:0;padding:20px;color:#9095a0;font-size:12px;line-height:1.6}
 @media(max-width:700px){.notificationsSection .alertFeedMessage{padding:18px 16px}}
+
+/* Reference-style inbox tabs and search controls. */
+.app .listHeader{padding:10px 12px 6px}
+.app .listHeader .tabs{align-items:center;gap:20px;border:0;margin:0 0 10px}
+.app .listHeader .tabs button:not(.newConversation){padding:6px 0;border:0;background:transparent;color:#969b9e;font-size:13px;font-weight:500;line-height:20px;min-height:34px}
+.app .listHeader .tabs button.tabActive{color:#536373;font-weight:650}
+.app .listHeader .tabs .tabActive:after{display:none}
+.app .listHeader .tabs .newConversation{margin-left:auto;display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:11px;background:#f4f3fa;color:#8991b1;box-shadow:none}
+.app .listHeader .tabs .newConversation svg{width:19px;height:19px;stroke-width:1.6}
+.app .listHeader .search{position:relative;display:flex;align-items:center;gap:9px;height:38px;min-height:38px;margin-right:38px;padding:6px 10px;background:#f5f5f7;border:1px solid transparent;border-radius:11px;box-shadow:none}
+.app .listHeader .search:focus-within{border-color:#d5cce4;box-shadow:0 0 0 2px #f5f0fb}
+.app .listHeader .search>svg{width:17px;height:17px;color:#a0a6ac;stroke-width:1.6}
+.app .listHeader .search input{font-size:14px;line-height:22px;padding:0;color:#536373;background:transparent}
+.app .listHeader .search input::placeholder{font-size:14px;color:#9b9fa5;opacity:1}
+.app .listHeader .search button{position:absolute;right:-38px;top:0;display:grid;place-items:center;width:34px;height:36px;padding:7px;border:0;background:transparent;color:#939ca6;box-shadow:none;border-radius:8px}
+.app .listHeader .search button svg{width:20px;height:20px;stroke-width:1.5;transform:rotate(90deg)}
+@media(max-width:700px){.app .listHeader .search input{font-size:16px}}
