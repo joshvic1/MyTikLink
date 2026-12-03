@@ -420,3 +420,16 @@
 .notificationsSection .sectionBody .alertUnread:after{width:5px;height:5px;right:43px;background:#8d93a4;top:calc(50% - 2px)}
 .notificationsSection .markAlertRead{right:6px;color:#9b9fa4;width:32px;height:36px}
 @media(max-width:700px){.app:has(.notificationsSection) .top{background:#49306f}.notificationsSection.workspaceSection{border-radius:25px 25px 0 0}.notificationsSection .sectionHeader{padding:22px 16px 20px}.notificationHeading h2{font-size:20px;gap:12px}.notificationHeading small{font-size:12px}.notificationsSection .sectionHeader>.markRead{font-size:11px}.notificationsSection .sectionBody{padding:8px 0}.notificationsSection .sectionBody .alertCard .alertRow{min-height:93px;padding-left:18px}.app:has(.notificationsSection) .bottomNav .navActive>span{background:#e5efbb;color:#758643}.app:has(.notificationsSection) .bottomNav .navActive{color:#66734b}}
+
+/* Notes share the outgoing-message edge; message text is one pixel smaller. */
+.app .thread .bubble.noteBubble{margin-left:auto;margin-right:0;width:fit-content;max-width:86%;align-self:flex-end;border-radius:14px 14px 4px 14px}
+.app .bubble p,.app .whatsappThread .bubble p,.app .privateBubble p,.app .messageText{font-size:13px}
+
+/* Quiet connection notices float immediately below each panel header. */
+.app .fetchNoticeAnchor{position:relative;z-index:15;height:0;min-height:0;flex:0 0 0;overflow:visible}
+.app .fetchNoticeAnchor .fetchNotice{position:absolute;top:6px;left:8px;right:8px}
+.app .fetchNotice{display:flex;align-items:center;gap:10px;padding:7px 11px;border:1px solid #e7ddeb;border-radius:9px;background:rgba(255,249,252,.97);color:#795368;box-shadow:0 3px 10px #3823400c;font-size:11px;line-height:16px}
+.app .fetchNotice span{flex:1;min-width:0}
+.app .fetchNotice button{flex:none;appearance:none;border:0;border-radius:0;background:none;padding:0;color:#69429b;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.app .fetchNotice button:focus-visible{outline:2px solid #7945b4;outline-offset:3px}
+.app .tabs button:not(.newConversation){font-size:13px;line-height:18px;min-height:34px;padding:7px 13px;font-weight:600}
