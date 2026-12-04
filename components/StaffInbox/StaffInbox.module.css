@@ -456,8 +456,8 @@
 .app .listHeader .search button svg{width:20px;height:20px;stroke-width:1.5;transform:rotate(90deg)}
 @media(max-width:700px){.app .listHeader .search input{font-size:16px}}
 
-/* Unread counts carry unread state; keep conversation surfaces consistent. */
-.app .row.unreadRow,.app .row.unreadRow:hover:not(:disabled),.app .row.unreadRow.selected{background:#fff!important}
+/* A near-white tint supplements the unread count without overpowering the list. */
+.app .row.unreadRow,.app .row.unreadRow:hover:not(:disabled),.app .row.unreadRow.selected{background:#faf8fd!important}
 .app .thread .conversationMenu{width:188px;max-width:calc(100vw - 24px);padding:5px;gap:2px;border-radius:12px;box-shadow:0 8px 24px #202b4920}
 .app .thread .conversationMenu button{padding:8px 9px;min-height:32px;gap:8px;border-radius:7px;background:transparent;font-size:11px;line-height:16px}
 .app .thread .conversationMenu button:hover{background:#f5f3f9}
@@ -486,3 +486,20 @@
  .app .thread .messages .bubble.noteBubble{display:block;float:none;clear:both;box-sizing:border-box;margin-inline-start:auto;margin-inline-end:0;align-self:flex-end;justify-self:end;width:fit-content;max-width:86%;text-align:left}
  .app .thread .chatComposer .noteToggle{margin-left:auto;flex-shrink:0}
 }
+
+/* Keep the mobile title and menu crisp above the rounded conversation panel. */
+@media(max-width:700px){
+ .app .top{position:relative;z-index:4;isolation:isolate;background:#49306f;opacity:1;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;text-shadow:none}
+ .app .top::before,.app .top::after{content:none}
+ .app .top h1{font-size:13px;font-weight:700;line-height:20px;letter-spacing:0;color:#fff;opacity:1;filter:none;text-shadow:none}
+ .app .top .mobileBrand{color:inherit;opacity:1;font-weight:inherit}
+ .app .top .mobileSettings{width:32px;height:32px;min-width:32px;padding:6px;background:#59417c;color:#fff;opacity:1;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+ .app .top .mobileSettings svg{display:block;width:20px;height:20px;opacity:1;stroke-width:2;filter:none}
+}
+
+/* Slide the preview itself to reveal the unread action beneath it. */
+.swipeRow{position:relative;overflow:hidden;border-radius:14px;margin-bottom:2px;isolation:isolate}
+.swipeRow>.row{width:100%;margin-bottom:0;z-index:1;transition:transform .18s ease-out}
+.swipeRead{position:absolute;inset:0 0 0 auto;width:100px;border:0;background:#ede7f6;color:#684596;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.swipeRead span{line-height:1.3}.swipeRead:focus-visible{outline:2px solid #684596;outline-offset:-4px}.swipeRead:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){.swipeRow>.row{transition:none}}

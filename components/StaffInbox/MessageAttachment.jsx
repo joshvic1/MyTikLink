@@ -1,6 +1,7 @@
+import ImageViewer from './ImageViewer';
 import AudioPlayer from './AudioPlayer';
 import {useEffect,useRef,useState} from 'react';
-import {LoaderCircle,RotateCcw,X} from 'lucide-react';
+import {LoaderCircle,RotateCcw} from 'lucide-react';
 import {mediaQueue} from './mediaQueue.mjs';
 import s from './StaffInbox.module.css';
 
@@ -25,5 +26,5 @@ export default function MessageAttachment({message,attachment,download,pending=f
   {!loaded&&!error&&<span className={s.mediaLoading} role="status" aria-label={pending?'Sending media':'Loading '+(image?'image':'video')}><LoaderCircle className={s.spin}/></span>}
   {error&&<button className={s.mediaRetry} type="button" onClick={()=>setAttempt(n=>n+1)}><RotateCcw size={18}/>Tap to retry</button>}
   {active&&(image?<img src={url+'/view'} alt={attachment.name||'Chat image'} onLoad={ready} onError={fail} onClick={()=>setViewer(true)} tabIndex={0} role="button" aria-label="Open image" onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setViewer(true);}}} style={{visibility:loaded?'visible':'hidden'}}/>:<video controls playsInline preload="metadata" controlsList="nodownload" src={url+'/view'} onLoadedMetadata={ready} onError={fail} style={{visibility:loaded?'visible':'hidden'}}/>)}
- </div>{viewer&&<div role="dialog" aria-modal="true" aria-label="Image preview" className={s.imageViewer} onClick={()=>setViewer(false)} onKeyDown={e=>{if(e.key==='Escape')setViewer(false)}}><button autoFocus type="button" aria-label="Close image preview" onClick={()=>setViewer(false)}><X/></button><img src={url+'/view'} alt={attachment.name||'Chat image'}/></div>}</>;
+ </div>{viewer&&<ImageViewer src={url+'/view'} alt={attachment.name||'Chat image'} onClose={()=>setViewer(false)}/>}</>;
 }
